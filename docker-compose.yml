@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  db-incidents:
+    image: postgres:15
+    container_name: m03-incidenttracker-db-incidents-1
+    restart: always
+    environment:
+      POSTGRES_DB: incident_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: supersecret
+    # El mode host fa que el 127.0.0.1 sigui compartit
+    network_mode: "host"
+
+  web:
+    build: .
+    container_name: m03-incidenttracker_web_1
+    volumes:
+      - .:/code
+    environment:
+      - DATABASE_URL=postgres://postgres:supersecret@127.0.0.1:5432/incident_db
+    depends_on:
+      - db-incidents
+    # El mode host permet que vegi el port 5432 del Postgres local
+    network_mode: "host"

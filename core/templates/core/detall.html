@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Detall de l'Incident (Vulnerable a XSS)</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; }
+        .incident-card { border: 2px solid #e74c3c; padding: 20px; border-radius: 8px; }
+        .warning { color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <p class="warning">⚠️ ATENCIÓ: Aquesta vista té el filtre 'safe' activat al títol.</p>
+    
+    <div class="incident-card">
+        <h3>Títol: {{ incident.title | safe }}</h3>
+        
+        <p>Descripció: {{ incident.description }}</p>
+        <p>Creat per: {{ incident.user.username }}</p>
+    </div>
+    
+    <p><a href="/cerca/">Tornar</a></p>
+</body>
+</html>

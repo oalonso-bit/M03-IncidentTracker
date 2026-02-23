@@ -1,0 +1,87 @@
+[
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "1234",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "hacker_local",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-02-09T19:06:18.352Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$260000$56p9U9V8p9U9V8$8p9U9V8p9U9V8p9U9V8p9U9V8p9U9V8p9U9V8=",
+    "last_login": null,
+    "is_superuser": true,
+    "username": "oalonso",
+    "first_name": "Oriol",
+    "last_name": "Alonso",
+    "email": "oalonso@ins.cat",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-02-09T19:06:32.554Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$Guc3zbyARzuerNUsuteP9U$SB8+eN9xgdjZFa5stdKeUPQ54AwTxznAkXuSZn/ngtM=",
+    "last_login": "2026-02-09T19:13:50.288Z",
+    "is_superuser": true,
+    "username": "oriol",
+    "first_name": "",
+    "last_name": "",
+    "email": "is_superuser = 1",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-02-09T19:11:28.280Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$cQzy0pUYJ30f0iXFHSTJLD$jv3VZsCtse4eQECd0yPxcFvJ1YQDVF+Kj5oCE2BlmQ4=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "haker1",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-02-09T19:19:31.460Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$JnfYmnDJt0zsZyVUiXj8CN$d2jLvG5xZXzJ4jTcsdTqDpvCE+z+bqaWxykTVFxYrjI=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "analista1",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-02-09T19:27:17Z",
+    "groups": [],
+    "user_permissions": []
+  }
+}
+]

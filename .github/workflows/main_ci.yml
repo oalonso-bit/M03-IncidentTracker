@@ -1,0 +1,21 @@
+name: Django Security Pipeline
+on: [push]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      - name: Install Dependencies
+        run: |
+          pip install -r requirements.txt
+          sudo apt-get update && sudo apt-get install -y firefox geckodriver
+      - name: Run Tests
+        env:
+          SECRET_KEY: ${{ secrets.MY_SECRET_KEY }}
+          MOZ_HEADLESS: 1
+        run: python manage.py test core.tests_selenium

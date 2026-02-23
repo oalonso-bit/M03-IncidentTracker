@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Perfil d'Usuari - Sistema Legacy</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; }
+        .debug-box { background: #fff3e0; padding: 15px; border: 1px solid #ff9800; margin-top: 20px; }
+        .code { font-family: monospace; background: #eee; padding: 2px 4px; }
+    </style>
+</head>
+<body>
+    <h2>👤 El meu Perfil</h2>
+    <p>Usuari actual: <strong>{{ user.username }}</strong></p>
+    <p>Estat de Superusuari: <strong>{{ user.is_superuser }}</strong></p>
+
+    <form method="POST">
+        {% csrf_token %}
+        <div style="margin-bottom: 10px;">
+            <label>Canviar Correu Electrònic:</label><br>
+            <input type="text" name="email" placeholder="correu@exemple.cat" style="width: 400px; padding: 8px;">
+        </div>
+        <button type="submit" style="padding: 8px 15px;">Actualitzar dades</button>
+    </form>
+
+    {% if missatge %}
+        <p><strong>Resultat:</strong> {{ missatge }}</p>
+    {% endif %}
+
+    <div class="debug-box">
+        <h4>🛠️ Debug SQL (Escalada de Privilegis)</h4>
+        <p><strong>SQL executat:</strong> <code class="code">{{ sql_executat|default:"Cap comanda enviada encara" }}</code></p>
+        <p><em>Consell per a l'atac: Intenta tancar la cometa de l'email i modificar el camp is_superuser.</em></p>
+    </div>
+
+    <p><a href="/admin/">Anar al Panell d'Administració</a></p>
+</body>
+</html>

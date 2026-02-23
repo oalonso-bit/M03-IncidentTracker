@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cerca d'Incidents - Sistema Legacy</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; line-height: 1.6; }
+        .debug-box { background: #f4f4f4; padding: 15px; border-left: 5px solid #2196F3; margin-top: 20px; }
+        .error { color: #d32f2f; font-weight: bold; }
+        .success { color: #388e3c; font-weight: bold; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+
+    <h2>🔍 Cerca d'Incidents (The Legacy Code)</h2>
+    <p>Aquesta cerca utilitza SQL pur per motius de compatibilitat amb el sistema antic.</p>
+
+    <form method="GET" action="">
+        <input type="text" name="q" placeholder="Buscar per títol..." value="{{ query }}" style="padding: 8px; width: 300px;">
+        <button type="submit" style="padding: 8px;">Buscar</button>
+    </form>
+
+    <hr>
+
+    <h3>Resultats de la cerca:</h3>
+    {% if incidents %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Títol</th>
+                    <th>Descripció</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for incident in incidents %}
+                <tr>
+                    <td>{{ incident.0 }}</td>
+                    <td>{{ incident.1 }}</td>
+                    <td>{{ incident.2 }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No s'han trobat incidents que coincideixin amb la cerca.</p>
+    {% endif %}
+
+    <div class="debug-box">
+        <h4>🛠️ Panell de Depuració (Seguretat)</h4>
+        <p><strong>SQL executat:</strong> <code>{{ sql_executat }}</code></p>
+        
+        {% if error_sql %}
+            <p class="error">❌ Error de Postgres: {{ error_sql }}</p>
+        {% endif %}
+
+        <p><strong>Estat del sistema:</strong> 
+            {% if incidents %}
+                <span class="success">✅ Connexió amb èxit. Dades extretes: {{ incidents|length }} registres.</span>
+            {% else %}
+                <span>⚠️ Esperant consulta o sense resultats.</span>
+            {% endif %}
+        </p>
+    </div>
+
+</body>
+</html>
